@@ -1,0 +1,1184 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>효나눔 노인복지센터 | 남양효나눔요양원 · 주간보호센터 · 누리재가</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;600;700;800&family=Noto+Serif+KR:wght@600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Noto Sans KR"', 'sans-serif'],
+                        serif: ['"Noto Serif KR"', 'serif'],
+                    },
+                    colors: {
+                        hyo: {
+                            50: '#FAF8F5',
+                            100: '#F3EFEA',
+                            200: '#E5DDD3',
+                            300: '#CFC1B0',
+                            500: '#8C6D46',
+                            600: '#705535',
+                            700: '#543F27',
+                            green: '#2E5A44',      // 신뢰와 평온의 딥 그린
+                            greenDark: '#1F3F2F',
+                            greenLight: '#E8F2EC',
+                            gold: '#C88A36',       // 따뜻한 포인트 골드
+                            goldLight: '#FDF6EC'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* 웹앱 전환 애니메이션 및 스크롤바 최적화 */
+        body {
+            -webkit-tap-highlight-color: transparent;
+        }
+        .view-section {
+            display: none;
+            animation: fadeSlideUp 0.28s ease-out forwards;
+        }
+        .view-section.active {
+            display: block;
+        }
+        @keyframes fadeSlideUp {
+            from {
+                opacity: 0;
+                transform: translateY(8px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        /* 하단 탭바 활성 상태 */
+        .bottom-nav-btn.active {
+            color: #2E5A44;
+        }
+        .bottom-nav-btn.active .nav-icon-wrap {
+            background-color: #E8F2EC;
+            color: #2E5A44;
+        }
+        /* 데스크탑 상단 메뉴 활성 상태 */
+        .top-nav-btn.active {
+            color: #2E5A44;
+            font-weight: 700;
+            border-bottom: 3px solid #2E5A44;
+        }
+        /* 가로 스크롤 숨김 */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+</head>
+<body class="bg-hyo-50 text-stone-800 font-sans antialiased pb-20 md:pb-0">
+
+    <!-- 상단 최상단 바 (오산힘찬요양원 스타일의 24시간 상담/인증 뱃지 바) -->
+    <div class="bg-hyo-greenDark text-white text-xs py-2 px-4">
+        <div class="max-w-7xl mx-auto flex justify-between items-center">
+            <div class="flex items-center gap-2 truncate">
+                <span class="bg-hyo-gold text-white px-2 py-0.5 rounded font-bold text-[11px] shrink-0">치매극복선도단체</span>
+                <span class="truncate text-emerald-100">화성시 남양성지 인근 · 요양원 · 주간보호 · 방문요양 원스톱 케어</span>
+            </div>
+            <div class="hidden sm:flex items-center gap-4 shrink-0 font-medium">
+                <a href="https://m.blog.naver.com/yea1044" target="_blank" rel="noopener noreferrer" class="hover:text-amber-300 transition">공식블로그</a>
+                <span class="text-white/30">|</span>
+                <a href="https://www.instagram.com/_unilwelfave" target="_blank" rel="noopener noreferrer" class="hover:text-amber-300 transition">인스타그램</a>
+                <span class="text-white/30">|</span>
+                <a href="tel:031-355-0831" class="text-amber-300 font-bold"><i class="fa-solid fa-phone mr-1"></i>031-355-0831</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- 앱 & 웹 통합 헤더 -->
+    <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-stone-200 shadow-xs">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16 md:h-20">
+                <!-- 브랜드 로고 (클릭 시 홈 뷰로 이동) -->
+                <button onclick="navigateTo('home')" class="flex items-center gap-2.5 text-left focus:outline-none group">
+                    <div class="w-10 h-10 md:w-11 md:h-11 rounded-2xl bg-hyo-green text-white flex items-center justify-center shadow-sm group-hover:bg-hyo-greenDark transition">
+                        <i class="fa-solid fa-hand-holding-heart text-lg md:text-xl"></i>
+                    </div>
+                    <div>
+                        <div class="flex items-center gap-1.5">
+                            <span class="font-serif text-lg md:text-2xl font-bold text-stone-900 tracking-tight">효나눔 노인복지센터</span>
+                        </div>
+                        <p class="text-[11px] md:text-xs text-hyo-600 font-medium">남양효나눔요양원 · 주간보호 · 누리재가</p>
+                    </div>
+                </button>
+
+                <!-- 데스크탑 내비게이션 (오산힘찬요양원 메뉴 체계 반영) -->
+                <nav class="hidden md:flex items-center h-full space-x-1 lg:space-x-2">
+                    <button onclick="navigateTo('home')" data-target="home" class="top-nav-btn active h-full px-3 lg:px-4 text-sm lg:text-base font-medium text-stone-700 hover:text-hyo-green transition">홈</button>
+                    <button onclick="navigateTo('about')" data-target="about" class="top-nav-btn h-full px-3 lg:px-4 text-sm lg:text-base font-medium text-stone-700 hover:text-hyo-green transition">기관·시설안내</button>
+                    <button onclick="navigateTo('services')" data-target="services" class="top-nav-btn h-full px-3 lg:px-4 text-sm lg:text-base font-medium text-stone-700 hover:text-hyo-green transition">서비스·일과표</button>
+                    <button onclick="navigateTo('admission')" data-target="admission" class="top-nav-btn h-full px-3 lg:px-4 text-sm lg:text-base font-medium text-stone-700 hover:text-hyo-green transition">입소·비용계산</button>
+                    <button onclick="navigateTo('news')" data-target="news" class="top-nav-btn h-full px-3 lg:px-4 text-sm lg:text-base font-medium text-stone-700 hover:text-hyo-green transition">효나눔소식</button>
+                    <button onclick="navigateTo('consult')" data-target="consult" class="top-nav-btn h-full px-3 lg:px-4 text-sm lg:text-base font-medium text-stone-700 hover:text-hyo-green transition">상담·오시는길</button>
+                </nav>
+
+                <!-- 우측 빠른 상담 / 전화 버튼 -->
+                <div class="flex items-center gap-2">
+                    <a href="tel:031-355-0831" class="md:hidden w-9 h-9 rounded-xl bg-hyo-greenLight text-hyo-green flex items-center justify-center" aria-label="전화걸기">
+                        <i class="fa-solid fa-phone"></i>
+                    </a>
+                    <button onclick="navigateTo('consult')" class="bg-hyo-green hover:bg-hyo-greenDark text-white text-xs sm:text-sm font-bold px-3.5 py-2 md:px-5 md:py-2.5 rounded-xl shadow-sm transition flex items-center gap-1.5">
+                        <i class="fa-regular fa-calendar-check"></i>
+                        <span>입소·등급 상담</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- 메인 웹앱 콘텐츠 컨테이너 -->
+    <main class="max-w-7xl mx-auto">
+
+        <!-- =========================================================
+             [VIEW 1] 홈 (HOME) - 메인 슬라이더 + 퀵메뉴 + 3대 기관 + 소식
+        ========================================================= -->
+        <section id="view-home" class="view-section active">
+            <!-- 메인 히어로 배너 (오산힘찬요양원 스타일의 슬로건 + 퀵 액션 카드) -->
+            <div class="px-4 sm:px-6 lg:px-8 pt-5 pb-8">
+                <div class="relative rounded-3xl overflow-hidden bg-hyo-green text-white shadow-xl">
+                    <!-- 배경 이미지 및 오버레이 -->
+                    <div class="absolute inset-0">
+                        <img src="https://images.unsplash.com/photo-1581579438747-1dc8d17bbce4?auto=format&fit=crop&w=1400&q=80" alt="효나눔 노인복지센터" class="w-full h-full object-cover opacity-25">
+                        <div class="absolute inset-0 bg-gradient-to-r from-hyo-greenDark via-hyo-green/95 to-hyo-green/75"></div>
+                    </div>
+
+                    <div class="relative p-6 sm:p-10 lg:p-14 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                        <div class="lg:col-span-7 space-y-4 sm:space-y-5">
+                            <div class="inline-flex flex-wrap items-center gap-2">
+                                <span class="px-3 py-1 rounded-full bg-white/15 text-amber-200 text-xs font-bold backdrop-blur-xs">
+                                    <i class="fa-solid fa-award mr-1"></i> 치매극복선도단체 지정 기관
+                                </span>
+                                <span class="px-3 py-1 rounded-full bg-white/15 text-white text-xs font-medium backdrop-blur-xs">
+                                    화성 남양성지 인근 · 주말 정상 운영
+                                </span>
+                            </div>
+
+                            <h1 class="font-serif text-2xl sm:text-4xl lg:text-[42px] font-bold leading-snug">
+                                어르신들께는 편안한 노후를,<br>
+                                가족에게는 <span class="text-amber-300">효도의 기쁨</span>을 드립니다.
+                            </h1>
+
+                            <p class="text-sm sm:text-base text-emerald-100 leading-relaxed max-w-2xl">
+                                가정 방문요양(<strong>효나눔누리재가</strong>)부터 낮 시간 돌봄(<strong>효나눔주간보호센터</strong>), 24시간 전문 입소 케어(<strong>남양효나눔요양원</strong>)까지 어르신의 건강 상태에 맞춘 원스톱 토탈 케어를 제공합니다.
+                            </p>
+
+                            <div class="flex flex-wrap gap-3 pt-2">
+                                <button onclick="navigateTo('admission')" class="px-5 py-3 sm:px-6 sm:py-3.5 rounded-2xl bg-hyo-gold hover:bg-amber-600 text-white font-bold text-sm sm:text-base shadow-lg transition flex items-center gap-2">
+                                    <i class="fa-solid fa-calculator"></i> 예상 본인부담금 계산
+                                </button>
+                                <button onclick="navigateTo('about')" class="px-5 py-3 sm:px-6 sm:py-3.5 rounded-2xl bg-white/15 hover:bg-white/25 text-white border border-white/30 font-bold text-sm sm:text-base transition flex items-center gap-2">
+                                    <i class="fa-regular fa-images"></i> 5층 시설 둘러보기
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- 우측 퀵 안내 박스 (오산힘찬요양원의 메인 4대 바로가기 벤치마킹) -->
+                        <div class="lg:col-span-5 grid grid-cols-2 gap-3">
+                            <button onclick="navigateTo('about')" class="bg-white/10 hover:bg-white/20 backdrop-blur-md border border-white/20 p-4 sm:p-5 rounded-2xl text-left transition group">
+                                <div class="w-10 h-10 rounded-xl bg-amber-400/20 text-amber-300 flex items-center justify-center text-lg mb-3 group-hover:scale-110 transition">
+                                    <i class="fa-solid fa-building"></i>
+                                </div>
+                                <h3 class="font-bold text-sm sm:text-base text-white">시설 둘러보기</h3>
+                                <p class="text-xs text-emerald-100 mt-1">남양성지 인근 5층 공간</p>
+                            </button>
+
+                            <button onclick="navigateTo('admission')" class="bg-white/10 hover:bg-white/20 backdrop-blur-md border border-white/20 p-4 sm:p-5 rounded-2xl text-left transition group">
+                                <div class="w-10 h-10 rounded-xl bg-amber-400/20 text-amber-300 flex items-center justify-center text-lg mb-3 group-hover:scale-110 transition">
+                                    <i class="fa-solid fa-file-medical"></i>
+                                </div>
+                                <h3 class="font-bold text-sm sm:text-base text-white">입소·이용 안내</h3>
+                                <p class="text-xs text-emerald-100 mt-1">등급신청 무료 대행</p>
+                            </button>
+
+                            <button onclick="navigateTo('services')" class="bg-white/10 hover:bg-white/20 backdrop-blur-md border border-white/20 p-4 sm:p-5 rounded-2xl text-left transition group">
+                                <div class="w-10 h-10 rounded-xl bg-amber-400/20 text-amber-300 flex items-center justify-center text-lg mb-3 group-hover:scale-110 transition">
+                                    <i class="fa-solid fa-calendar-days"></i>
+                                </div>
+                                <h3 class="font-bold text-sm sm:text-base text-white">일과표·프로그램</h3>
+                                <p class="text-xs text-emerald-100 mt-1">인지재활·맞춤식단</p>
+                            </button>
+
+                            <button onclick="navigateTo('consult')" class="bg-white/10 hover:bg-white/20 backdrop-blur-md border border-white/20 p-4 sm:p-5 rounded-2xl text-left transition group">
+                                <div class="w-10 h-10 rounded-xl bg-amber-400/20 text-amber-300 flex items-center justify-center text-lg mb-3 group-hover:scale-110 transition">
+                                    <i class="fa-solid fa-location-dot"></i>
+                                </div>
+                                <h3 class="font-bold text-sm sm:text-base text-white">오시는 길·면회</h3>
+                                <p class="text-xs text-emerald-100 mt-1">남양성지로 123 (4·5층)</p>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 효나눔 3대 원스톱 케어 기관 카드 -->
+            <div class="px-4 sm:px-6 lg:px-8 py-6">
+                <div class="flex justify-between items-end mb-5">
+                    <div>
+                        <span class="text-xs font-bold text-hyo-green uppercase tracking-wider">ONE-STOP CARE SYSTEM</span>
+                        <h2 class="font-serif text-xl sm:text-2xl font-bold text-stone-900 mt-0.5">효나눔 3대 통합 복지 기관</h2>
+                    </div>
+                    <button onclick="navigateTo('services')" class="text-xs sm:text-sm font-bold text-hyo-green hover:underline">전체 서비스 보기 &rarr;</button>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-6">
+                    <!-- 1. 남양효나눔요양원 -->
+                    <div class="bg-white rounded-3xl p-6 border border-hyo-200 shadow-xs hover:shadow-md transition flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between mb-4">
+                                <span class="px-3 py-1 rounded-full bg-hyo-greenLight text-hyo-green text-xs font-bold">24시간 전문 입소</span>
+                                <i class="fa-solid fa-hospital-user text-hyo-green text-xl"></i>
+                            </div>
+                            <h3 class="text-xl font-bold text-stone-900">남양효나눔요양원</h3>
+                            <p class="text-sm text-stone-600 mt-2 leading-relaxed">
+                                치매·중풍 등 노인성 질환 어르신을 위해 전문 간호·요양 인력이 365일 24시간 내 집처럼 따뜻하게 모시는 입소 시설입니다.
+                            </p>
+                            <ul class="mt-4 space-y-1.5 text-xs text-stone-700 font-medium">
+                                <li><i class="fa-solid fa-check text-hyo-green mr-1.5"></i>촉탁의 정기 진료 및 24시간 건강 모니터링</li>
+                                <li><i class="fa-solid fa-check text-hyo-green mr-1.5"></i>채광 좋은 5층 생활실 및 맞춤 영양식 제공</li>
+                            </ul>
+                        </div>
+                        <button onclick="openServiceDetail('nursing')" class="mt-6 w-full py-2.5 rounded-xl bg-hyo-50 hover:bg-hyo-greenLight text-hyo-green font-bold text-xs sm:text-sm transition">
+                            요양원 상세 안내 보기
+                        </button>
+                    </div>
+
+                    <!-- 2. 효나눔주간보호센터 -->
+                    <div class="bg-white rounded-3xl p-6 border border-hyo-200 shadow-xs hover:shadow-md transition flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between mb-4">
+                                <span class="px-3 py-1 rounded-full bg-hyo-goldLight text-hyo-gold text-xs font-bold">낮 시간 돌봄 · 주말운영</span>
+                                <i class="fa-solid fa-sun text-hyo-gold text-xl"></i>
+                            </div>
+                            <h3 class="text-xl font-bold text-stone-900">효나눔주간보호센터</h3>
+                            <p class="text-sm text-stone-600 mt-2 leading-relaxed">
+                                아침에 전용 차량으로 안전하게 모셔 와 낮 동안 인지·신체 활력 프로그램과 식사를 제공하고 저녁에 귀가시켜 드립니다.
+                            </p>
+                            <ul class="mt-4 space-y-1.5 text-xs text-stone-700 font-medium">
+                                <li><i class="fa-solid fa-check text-hyo-gold mr-1.5"></i>평일은 물론 <strong>주말에도 정상 운영</strong></li>
+                                <li><i class="fa-solid fa-check text-hyo-gold mr-1.5"></i>치매 예방 인지 놀이·미술·실버 체조 운영</li>
+                            </ul>
+                        </div>
+                        <button onclick="openServiceDetail('daycare')" class="mt-6 w-full py-2.5 rounded-xl bg-hyo-50 hover:bg-hyo-goldLight text-hyo-600 font-bold text-xs sm:text-sm transition">
+                            주간보호 상세 안내 보기
+                        </button>
+                    </div>
+
+                    <!-- 3. 효나눔누리재가 -->
+                    <div class="bg-white rounded-3xl p-6 border border-hyo-200 shadow-xs hover:shadow-md transition flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between mb-4">
+                                <span class="px-3 py-1 rounded-full bg-hyo-100 text-hyo-700 text-xs font-bold">1:1 가정 방문요양</span>
+                                <i class="fa-solid fa-house-chimney-medical text-hyo-600 text-xl"></i>
+                            </div>
+                            <h3 class="text-xl font-bold text-stone-900">효나눔누리재가복지센터</h3>
+                            <p class="text-sm text-stone-600 mt-2 leading-relaxed">
+                                익숙한 내 집에서 생활하시길 원하는 어르신 댁으로 베테랑 요양보호사가 직접 방문해 신체·가사·정서 돌봄을 지원합니다.
+                            </p>
+                            <ul class="mt-4 space-y-1.5 text-xs text-stone-700 font-medium">
+                                <li><i class="fa-solid fa-check text-hyo-600 mr-1.5"></i>장기요양등급 신청 전 과정 무료 대행</li>
+                                <li><i class="fa-solid fa-check text-hyo-600 mr-1.5"></i>어르신 성향에 맞춘 전담 요양보호사 배정</li>
+                            </ul>
+                        </div>
+                        <button onclick="openServiceDetail('homecare')" class="mt-6 w-full py-2.5 rounded-xl bg-hyo-50 hover:bg-hyo-100 text-hyo-700 font-bold text-xs sm:text-sm transition">
+                            방문요양 상세 안내 보기
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 효나눔 소식 & 공식 SNS 실시간 연동 프리뷰 (오산힘찬요양원의 '힘찬소식' 섹션 반영) -->
+            <div class="px-4 sm:px-6 lg:px-8 py-6 mb-6">
+                <div class="bg-white rounded-3xl p-6 sm:p-8 border border-hyo-200 shadow-xs">
+                    <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3 pb-5 border-b border-stone-100">
+                        <div>
+                            <span class="text-xs font-bold text-hyo-green">HYONANUM NEWS & SNS</span>
+                            <h2 class="font-serif text-xl sm:text-2xl font-bold text-stone-900 mt-0.5">효나눔 소식 및 어르신 일상</h2>
+                        </div>
+                        <div class="flex flex-wrap gap-2">
+                            <a href="https://m.blog.naver.com/yea1044" target="_blank" rel="noopener noreferrer" class="px-3.5 py-2 rounded-xl bg-emerald-50 text-emerald-800 border border-emerald-200 text-xs font-bold hover:bg-emerald-100 transition flex items-center gap-1.5">
+                                <span class="font-black text-emerald-600">N</span> 네이버 블로그 바로가기 <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
+                            </a>
+                            <a href="https://www.instagram.com/_unilwelfave" target="_blank" rel="noopener noreferrer" class="px-3.5 py-2 rounded-xl bg-rose-50 text-rose-800 border border-rose-200 text-xs font-bold hover:bg-rose-100 transition flex items-center gap-1.5">
+                                <i class="fa-brands fa-instagram text-rose-600"></i> 인스타그램 바로가기 <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
+                            </a>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4 pt-5">
+                        <div onclick="navigateTo('news')" class="cursor-pointer p-4 rounded-2xl bg-hyo-50 hover:bg-hyo-100/80 transition border border-hyo-200/70">
+                            <div class="flex items-center justify-between text-xs text-stone-500 mb-2">
+                                <span class="px-2 py-0.5 rounded bg-hyo-green text-white font-bold">공지사항</span>
+                                <span>상시 안내</span>
+                            </div>
+                            <h4 class="font-bold text-stone-900 text-sm sm:text-base line-clamp-1">어르신 면회 사전예약 및 주말 이용 안내</h4>
+                            <p class="text-xs text-stone-600 mt-1.5 line-clamp-2">보호자님과 어르신의 안전한 만남을 위한 면회 절차 및 주간보호센터 주말 정상 운영 안내입니다.</p>
+                        </div>
+
+                        <div onclick="navigateTo('news')" class="cursor-pointer p-4 rounded-2xl bg-hyo-50 hover:bg-hyo-100/80 transition border border-hyo-200/70">
+                            <div class="flex items-center justify-between text-xs text-stone-500 mb-2">
+                                <span class="px-2 py-0.5 rounded bg-hyo-gold text-white font-bold">프로그램</span>
+                                <span>주간 소식</span>
+                            </div>
+                            <h4 class="font-bold text-stone-900 text-sm sm:text-base line-clamp-1">치매 예방 인지 미술 · 실버 체조 활동 스케치</h4>
+                            <p class="text-xs text-stone-600 mt-1.5 line-clamp-2">어르신들의 소근육 발달과 활기찬 웃음이 가득한 효나눔의 인지·여가 프로그램 활동 모습입니다.</p>
+                        </div>
+
+                        <div onclick="navigateTo('news')" class="cursor-pointer p-4 rounded-2xl bg-hyo-50 hover:bg-hyo-100/80 transition border border-hyo-200/70">
+                            <div class="flex items-center justify-between text-xs text-stone-500 mb-2">
+                                <span class="px-2 py-0.5 rounded bg-stone-700 text-white font-bold">복지정보</span>
+                                <span>등급안내</span>
+                            </div>
+                            <h4 class="font-bold text-stone-900 text-sm sm:text-base line-clamp-1">노인장기요양등급 신청 무료 대행 서비스 안내</h4>
+                            <p class="text-xs text-stone-600 mt-1.5 line-clamp-2">등급이 없으신 어르신도 공단 신청 서류부터 방문조사 준비까지 효나눔에서 무료로 도와드립니다.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =========================================================
+             [VIEW 2] 기관·시설안내 (ABOUT & FACILITY)
+        ========================================================= -->
+        <section id="view-about" class="view-section px-4 sm:px-6 lg:px-8 py-6 sm:py-10 space-y-8">
+            <!-- 인사말 배너 -->
+            <div class="bg-white rounded-3xl p-6 sm:p-10 border border-hyo-200 shadow-xs">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                    <div class="lg:col-span-5">
+                        <img src="https://images.unsplash.com/photo-1576765608535-5f04d1e3f289?auto=format&fit=crop&w=800&q=80" alt="효나눔 인사말" class="w-full h-64 sm:h-80 object-cover rounded-2xl shadow-md">
+                    </div>
+                    <div class="lg:col-span-7 space-y-4">
+                        <span class="px-3 py-1 rounded-full bg-hyo-greenLight text-hyo-green text-xs font-bold">GREETING & PHILOSOPHY</span>
+                        <h2 class="font-serif text-2xl sm:text-3xl font-bold text-stone-900 leading-snug">
+                            "부모님을 모시는 진심으로,<br>내 집처럼 편안한 보금자리를 만듭니다."
+                        </h2>
+                        <p class="text-sm sm:text-base text-stone-600 leading-relaxed">
+                            안녕하십니까. <strong>효나눔 노인복지센터(남양효나눔요양원 · 효나눔주간보호센터 · 효나눔누리재가)</strong>를 찾아주셔서 진심으로 감사드립니다.
+                        </p>
+                        <p class="text-sm sm:text-base text-stone-600 leading-relaxed">
+                            평화롭고 고즈넉한 <strong>화성 남양성지 인근</strong>에 자리 잡은 효나눔은 치매·중풍 등 노인성 질환으로 돌봄이 필요하신 어르신들께 전문적인 요양 케어와 따뜻한 가족애를 전하고 있습니다. 또한 화성시 <strong>치매극복선도단체</strong>로서 지역사회 어르신들의 건강한 노후를 지키는 든든한 동반자가 되겠습니다.
+                        </p>
+                        <div class="pt-2 flex flex-wrap gap-2">
+                            <span class="px-3 py-1.5 rounded-xl bg-hyo-50 border border-hyo-200 text-xs font-bold text-stone-700">#남양성지인근</span>
+                            <span class="px-3 py-1.5 rounded-xl bg-hyo-50 border border-hyo-200 text-xs font-bold text-stone-700">#치매극복선도단체</span>
+                            <span class="px-3 py-1.5 rounded-xl bg-hyo-50 border border-hyo-200 text-xs font-bold text-stone-700">#원스톱통합케어</span>
+                            <span class="px-3 py-1.5 rounded-xl bg-hyo-50 border border-hyo-200 text-xs font-bold text-stone-700">#가족같은분위기</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 층별 및 시설 둘러보기 갤러리 (필터 기능) -->
+            <div class="space-y-4">
+                <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3">
+                    <div>
+                        <h3 class="font-serif text-xl sm:text-2xl font-bold text-stone-900">쾌적한 5층 규모 시설 둘러보기</h3>
+                        <p class="text-xs sm:text-sm text-stone-600 mt-1">채광과 환기가 뛰어난 청결한 생활 공간을 확인해 보세요.</p>
+                    </div>
+                    <div class="flex gap-2 overflow-x-auto no-scrollbar w-full sm:w-auto pb-1">
+                        <button onclick="filterFacility('all')" class="fac-filter-btn active px-4 py-2 rounded-xl bg-hyo-green text-white text-xs font-bold shrink-0">전체보기</button>
+                        <button onclick="filterFacility('room')" class="fac-filter-btn px-4 py-2 rounded-xl bg-white border border-stone-200 text-stone-700 text-xs font-bold shrink-0">생활실·휴게실</button>
+                        <button onclick="filterFacility('program')" class="fac-filter-btn px-4 py-2 rounded-xl bg-white border border-stone-200 text-stone-700 text-xs font-bold shrink-0">프로그램·재활실</button>
+                        <button onclick="filterFacility('meal')" class="fac-filter-btn px-4 py-2 rounded-xl bg-white border border-stone-200 text-stone-700 text-xs font-bold shrink-0">영양식단·위생</button>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5" id="facility-grid">
+                    <div class="fac-card bg-white rounded-3xl overflow-hidden border border-hyo-200 shadow-xs" data-cat="room">
+                        <img src="https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?auto=format&fit=crop&w=700&q=80" alt="햇살 가득 생활실" class="w-full h-52 object-cover">
+                        <div class="p-5">
+                            <span class="text-xs font-bold text-hyo-green">생활 공간</span>
+                            <h4 class="font-bold text-stone-900 mt-1">채광과 통풍이 우수한 어르신 생활실</h4>
+                            <p class="text-xs text-stone-600 mt-1.5 leading-relaxed">안전바와 호출벨이 완비되어 어르신이 안심하고 편안히 휴식하실 수 있는 침실 공간입니다.</p>
+                        </div>
+                    </div>
+
+                    <div class="fac-card bg-white rounded-3xl overflow-hidden border border-hyo-200 shadow-xs" data-cat="program">
+                        <img src="https://images.unsplash.com/photo-1573497620053-ea5300f94f21?auto=format&fit=crop&w=700&q=80" alt="인지 프로그램실" class="w-full h-52 object-cover">
+                        <div class="p-5">
+                            <span class="text-xs font-bold text-hyo-gold">주간보호 · 프로그램실</span>
+                            <h4 class="font-bold text-stone-900 mt-1">넓고 쾌적한 인지·여가 활동 홀</h4>
+                            <p class="text-xs text-stone-600 mt-1.5 leading-relaxed">함께 모여 웃음치료, 미술·음악 활동, 실버 체조를 즐기는 활기찬 소통 공간입니다.</p>
+                        </div>
+                    </div>
+
+                    <div class="fac-card bg-white rounded-3xl overflow-hidden border border-hyo-200 shadow-xs" data-cat="meal">
+                        <img src="https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=700&q=80" alt="맞춤 영양 식단" class="w-full h-52 object-cover">
+                        <div class="p-5">
+                            <span class="text-xs font-bold text-hyo-green">영양 · 급식 관리</span>
+                            <h4 class="font-bold text-stone-900 mt-1">어르신 맞춤 건강 식단 & 위생 조리실</h4>
+                            <p class="text-xs text-stone-600 mt-1.5 leading-relaxed">저작 기능에 따라 일반식, 다짐식, 죽식으로 세심하게 조리하여 균형 잡힌 영양을 공급합니다.</p>
+                        </div>
+                    </div>
+
+                    <div class="fac-card bg-white rounded-3xl overflow-hidden border border-hyo-200 shadow-xs" data-cat="room">
+                        <img src="https://images.unsplash.com/photo-1586105251261-72a756497a11?auto=format&fit=crop&w=700&q=80" alt="남양성지 전망 휴게실" class="w-full h-52 object-cover">
+                        <div class="p-5">
+                            <span class="text-xs font-bold text-hyo-green">휴게 · 면회 공간</span>
+                            <h4 class="font-bold text-stone-900 mt-1">가족과 담소를 나누는 따뜻한 휴게실</h4>
+                            <p class="text-xs text-stone-600 mt-1.5 leading-relaxed">면회 오신 가족분들과 어르신이 오붓하게 차를 마시며 정을 나누실 수 있습니다.</p>
+                        </div>
+                    </div>
+
+                    <div class="fac-card bg-white rounded-3xl overflow-hidden border border-hyo-200 shadow-xs" data-cat="program">
+                        <img src="https://images.unsplash.com/photo-1511632765486-a01980e01a18?auto=format&fit=crop&w=700&q=80" alt="생신잔치 및 명절행사" class="w-full h-52 object-cover">
+                        <div class="p-5">
+                            <span class="text-xs font-bold text-hyo-gold">정서 지원</span>
+                            <h4 class="font-bold text-stone-900 mt-1">매월 어르신 생신 잔치 및 절기 행사</h4>
+                            <p class="text-xs text-stone-600 mt-1.5 leading-relaxed">어르신 한 분 한 분의 생신을 축하해 드리며 소외감 없이 행복한 일상을 만들어 드립니다.</p>
+                        </div>
+                    </div>
+
+                    <div class="fac-card bg-white rounded-3xl overflow-hidden border border-hyo-200 shadow-xs" data-cat="meal">
+                        <img src="https://images.unsplash.com/photo-1584515933487-779824d29309?auto=format&fit=crop&w=700&q=80" alt="간호 및 건강관리실" class="w-full h-52 object-cover">
+                        <div class="p-5">
+                            <span class="text-xs font-bold text-hyo-green">건강 · 간호 케어</span>
+                            <h4 class="font-bold text-stone-900 mt-1">매일 활력징후 체크 및 투약 관리</h4>
+                            <p class="text-xs text-stone-600 mt-1.5 leading-relaxed">간호 인력이 매일 혈압·혈당·체온을 꼼꼼히 기록하고 촉탁의 진료와 연계합니다.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =========================================================
+             [VIEW 3] 서비스·일과표 (SERVICES & DAILY SCHEDULE)
+        ========================================================= -->
+        <section id="view-services" class="view-section px-4 sm:px-6 lg:px-8 py-6 sm:py-10 space-y-8">
+            <div class="bg-white rounded-3xl p-6 sm:p-8 border border-hyo-200 shadow-xs">
+                <span class="text-xs font-bold text-hyo-green">CUSTOMIZED CARE SERVICE</span>
+                <h2 class="font-serif text-2xl sm:text-3xl font-bold text-stone-900 mt-1">기관별 제공 서비스 및 하루 일과표</h2>
+                <p class="text-sm text-stone-600 mt-2">어르신의 신체·인지 기능에 맞춘 체계적인 돌봄 서비스를 확인하세요.</p>
+
+                <!-- 기관 선택 서브 탭 -->
+                <div class="flex gap-2 overflow-x-auto no-scrollbar mt-6 pb-2 border-b border-stone-100">
+                    <button onclick="switchSubService('nursing')" id="sub-tab-nursing" class="sub-srv-btn px-5 py-2.5 rounded-xl bg-hyo-green text-white font-bold text-xs sm:text-sm shrink-0 transition">
+                        남양효나눔요양원 (입소)
+                    </button>
+                    <button onclick="switchSubService('daycare')" id="sub-tab-daycare" class="sub-srv-btn px-5 py-2.5 rounded-xl bg-hyo-50 text-stone-700 font-bold text-xs sm:text-sm shrink-0 transition">
+                        효나눔주간보호센터 (주간·주말)
+                    </button>
+                    <button onclick="switchSubService('homecare')" id="sub-tab-homecare" class="sub-srv-btn px-5 py-2.5 rounded-xl bg-hyo-50 text-stone-700 font-bold text-xs sm:text-sm shrink-0 transition">
+                        효나눔누리재가 (방문요양)
+                    </button>
+                </div>
+
+                <!-- 서브 탭 1: 요양원 -->
+                <div id="sub-content-nursing" class="sub-srv-panel pt-6 space-y-6">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div class="p-5 rounded-2xl bg-hyo-50 border border-hyo-200 space-y-3">
+                            <h3 class="font-bold text-lg text-hyo-green flex items-center gap-2">
+                                <i class="fa-solid fa-heart-pulse"></i> 전문 간호 및 건강 관리
+                            </h3>
+                            <ul class="text-sm text-stone-700 space-y-2">
+                                <li>• 매일 혈압, 맥박, 체온, 혈당 체크 및 상태 기록</li>
+                                <li>• 전문의(촉탁의) 정기 방문 진료 및 처방 관리</li>
+                                <li>• 욕창 예방 체위 변경, 구강 관리, 위생 목욕 케어</li>
+                                <li>• 응급 상황 발생 시 협력 병원 신속 이송 체계 가동</li>
+                            </ul>
+                        </div>
+                        <div class="p-5 rounded-2xl bg-hyo-50 border border-hyo-200 space-y-3">
+                            <h3 class="font-bold text-lg text-hyo-gold flex items-center gap-2">
+                                <i class="fa-solid fa-puzzle-piece"></i> 인지 · 신체 재활 프로그램
+                            </h3>
+                            <ul class="text-sm text-stone-700 space-y-2">
+                                <li>• 치매 진행 완화를 위한 회상 요법, 색칠·만들기 미술 활동</li>
+                                <li>• 잔존 기능 유지를 위한 관절 운동 및 실버 체조</li>
+                                <li>• 생신 잔치, 어버이날, 명절 특별 행사 등 정서 지원</li>
+                                <li>• 네이버 블로그 및 보호자 소통을 통한 일상 공유</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- 요양원 하루 일과표 (오산힘찬요양원의 '일과표' 기능 반영) -->
+                    <div class="pt-2">
+                        <h4 class="font-bold text-base sm:text-lg text-stone-900 mb-3">
+                            <i class="fa-regular fa-clock text-hyo-green mr-1.5"></i> 남양효나눔요양원 표준 하루 일과표
+                        </h4>
+                        <div class="overflow-x-auto rounded-2xl border border-stone-200">
+                            <table class="w-full text-left border-collapse text-xs sm:text-sm">
+                                <thead>
+                                    <tr class="bg-hyo-100 text-stone-800 border-b border-stone-200">
+                                        <th class="py-3 px-4 font-bold w-32 sm:w-40">시간</th>
+                                        <th class="py-3 px-4 font-bold">주요 일과 및 케어 내용</th>
+                                    </tr>
+                                </thead>
+                                <tbody class="divide-y divide-stone-100 bg-white">
+                                    <tr><td class="py-3 px-4 font-bold text-hyo-green">07:00 ~ 08:30</td><td class="py-3 px-4">기상 및 세면 도움, 아침 식사 및 투약 관리</td></tr>
+                                    <tr><td class="py-3 px-4 font-bold text-hyo-green">09:00 ~ 10:00</td><td class="py-3 px-4">활력징후(혈압·체온) 체크 및 오전 건강 체조</td></tr>
+                                    <tr><td class="py-3 px-4 font-bold text-hyo-green">10:00 ~ 11:30</td><td class="py-3 px-4">오전 인지·여가 프로그램 (미술, 음악, 소근육 놀이) 및 오전 간식</td></tr>
+                                    <tr><td class="py-3 px-4 font-bold text-hyo-green">12:00 ~ 13:30</td><td class="py-3 px-4">맞춤 영양 점심 식사 및 구강 청결·휴식</td></tr>
+                                    <tr><td class="py-3 px-4 font-bold text-hyo-green">14:00 ~ 16:00</td><td class="py-3 px-4">신체 활력 재활 활동, 위생 목욕 케어 및 오후 간식</td></tr>
+                                    <tr><td class="py-3 px-4 font-bold text-hyo-green">17:30 ~ 19:00</td><td class="py-3 px-4">저녁 식사 및 투약 관리, 개인 위생 정리</td></tr>
+                                    <tr><td class="py-3 px-4 font-bold text-hyo-green">20:00 ~ 익일 07:00</td><td class="py-3 px-4">취침 준비 및 야간 당직 인력 2시간 간격 순회·체위 변경 케어</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 서브 탭 2: 주간보호센터 -->
+                <div id="sub-content-daycare" class="sub-srv-panel hidden pt-6 space-y-6">
+                    <div class="p-5 rounded-2xl bg-hyo-goldLight border border-amber-200">
+                        <h3 class="font-bold text-lg text-stone-900">효나눔주간보호센터 (평일 및 주말 정상 운영)</h3>
+                        <p class="text-sm text-stone-700 mt-1.5 leading-relaxed">
+                            어르신께서 낮 시간 동안 외롭지 않고 안전하게 지내실 수 있도록 전용 차량 송영부터 건강식사, 치매 예방 인지 프로그램까지 세심하게 운영합니다. 맞벌이 가족을 위해 <strong>주말에도 운영</strong>합니다.
+                        </p>
+                    </div>
+                    <div class="overflow-x-auto rounded-2xl border border-stone-200">
+                        <table class="w-full text-left border-collapse text-xs sm:text-sm">
+                            <thead>
+                                <tr class="bg-hyo-100 text-stone-800 border-b border-stone-200">
+                                    <th class="py-3 px-4 font-bold w-32 sm:w-40">시간</th>
+                                    <th class="py-3 px-4 font-bold">주간보호센터 일과표</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-stone-100 bg-white">
+                                <tr><td class="py-3 px-4 font-bold text-hyo-gold">08:30 ~ 09:30</td><td class="py-3 px-4">전용 송영 차량 등원 및 어르신 건강 체크·아침 차(Tea) 타임</td></tr>
+                                <tr><td class="py-3 px-4 font-bold text-hyo-gold">10:00 ~ 11:30</td><td class="py-3 px-4">실버 건강 체조 및 치매 예방 인지 강화 프로그램</td></tr>
+                                <tr><td class="py-3 px-4 font-bold text-hyo-gold">12:00 ~ 13:30</td><td class="py-3 px-4">따뜻한 집밥 점심 식사 및 휴식 시간</td></tr>
+                                <tr><td class="py-3 px-4 font-bold text-hyo-gold">14:00 ~ 16:00</td><td class="py-3 px-4">웃음치료, 노래교실, 공예 활동 및 오후 건강 간식</td></tr>
+                                <tr><td class="py-3 px-4 font-bold text-hyo-gold">16:30 ~ 18:00</td><td class="py-3 px-4">저녁 식사(희망 시) 및 전용 차량 안전 귀가 송영</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- 서브 탭 3: 누리재가 -->
+                <div id="sub-content-homecare" class="sub-srv-panel hidden pt-6 space-y-4">
+                    <div class="p-5 rounded-2xl bg-hyo-50 border border-hyo-200">
+                        <h3 class="font-bold text-lg text-stone-900">효나눔누리재가복지센터 (1:1 방문요양 서비스)</h3>
+                        <p class="text-sm text-stone-700 mt-1.5 leading-relaxed">
+                            장기요양등급(1~5등급, 인지지원등급)을 받으신 어르신 댁으로 국가자격증을 보유한 전문 요양보호사가 방문하여 하루 3~4시간(등급별 상이) 맞춤형 케어를 제공합니다.
+                        </p>
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                        <div class="p-5 rounded-2xl bg-white border border-stone-200">
+                            <h4 class="font-bold text-hyo-green mb-2">1. 신체활동 지원</h4>
+                            <p class="text-xs text-stone-600 leading-relaxed">세면, 옷 갈아입히기, 식사 보조, 실내외 이동 및 병원 외출 동행 지원</p>
+                        </div>
+                        <div class="p-5 rounded-2xl bg-white border border-stone-200">
+                            <h4 class="font-bold text-hyo-green mb-2">2. 일상생활 및 가사 지원</h4>
+                            <p class="text-xs text-stone-600 leading-relaxed">어르신 식사 조리, 설거지, 어르신 생활 공간 청소 및 세탁 지원</p>
+                        </div>
+                        <div class="p-5 rounded-2xl bg-white border border-stone-200">
+                            <h4 class="font-bold text-hyo-green mb-2">3. 정서 및 인지 지원</h4>
+                            <p class="text-xs text-stone-600 leading-relaxed">말벗, 책 읽어드리기, 치매 예방 워크북 함께 풀기 등 정서 안정 케어</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =========================================================
+             [VIEW 4] 입소·비용계산 (ADMISSION & FEE CALCULATOR)
+        ========================================================= -->
+        <section id="view-admission" class="view-section px-4 sm:px-6 lg:px-8 py-6 sm:py-10 space-y-8">
+            <!-- 인터랙티브 본인부담금 모의 계산기 -->
+            <div class="bg-white rounded-3xl p-6 sm:p-10 border border-hyo-200 shadow-sm">
+                <div class="max-w-3xl">
+                    <span class="px-3 py-1 rounded-full bg-hyo-greenLight text-hyo-green text-xs font-bold">INTERACTIVE FEE ESTIMATOR</span>
+                    <h2 class="font-serif text-2xl sm:text-3xl font-bold text-stone-900 mt-2">
+                        장기요양 예상 월 본인부담금 모의 계산기
+                    </h2>
+                    <p class="text-sm text-stone-600 mt-1.5">
+                        어르신의 등급과 희망 서비스, 감경 여부를 선택하시면 예상 월 이용 금액을 바로 확인하실 수 있습니다. (국민건강보험공단 80~100% 지원)
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 mt-8 items-start">
+                    <!-- 좌측 입력 컨트롤 -->
+                    <div class="lg:col-span-7 space-y-5">
+                        <div>
+                            <label class="block text-sm font-bold text-stone-800 mb-2">1. 이용 희망 기관 선택</label>
+                            <div class="grid grid-cols-3 gap-2">
+                                <button type="button" onclick="setCalcType('nursing')" id="calc-type-nursing" class="calc-type-btn py-3 px-2 rounded-xl bg-hyo-green text-white font-bold text-xs sm:text-sm border border-hyo-green transition">
+                                    요양원 입소
+                                </button>
+                                <button type="button" onclick="setCalcType('daycare')" id="calc-type-daycare" class="calc-type-btn py-3 px-2 rounded-xl bg-white text-stone-700 font-bold text-xs sm:text-sm border border-stone-200 transition">
+                                    주간보호센터
+                                </button>
+                                <button type="button" onclick="setCalcType('homecare')" id="calc-type-homecare" class="calc-type-btn py-3 px-2 rounded-xl bg-white text-stone-700 font-bold text-xs sm:text-sm border border-stone-200 transition">
+                                    방문요양(재가)
+                                </button>
+                            </div>
+                        </div>
+
+                        <div>
+                            <label class="block text-sm font-bold text-stone-800 mb-2">2. 어르신 장기요양등급</label>
+                            <select id="calc-grade" onchange="calculateFee()" class="w-full px-4 py-3 rounded-xl border border-stone-300 bg-white text-sm font-medium focus:outline-none focus:ring-2 focus:ring-hyo-green">
+                                <option value="1">1등급 (최중증)</option>
+                                <option value="2">2등급 (중증)</option>
+                                <option value="3" selected>3등급 (중등증)</option>
+                                <option value="4">4등급 (경증)</option>
+                                <option value="5">5등급 / 인지지원등급 (치매전담)</option>
+                            </select>
+                        </div>
+
+                        <div>
+                            <label class="block text-sm font-bold text-stone-800 mb-2">3. 본인부담금 감경 대상 여부</label>
+                            <select id="calc-discount" onchange="calculateFee()" class="w-full px-4 py-3 rounded-xl border border-stone-300 bg-white text-sm font-medium focus:outline-none focus:ring-2 focus:ring-hyo-green">
+                                <option value="general" selected>일반 대상자 (시설 20% / 재가·주간 15% 부담)</option>
+                                <option value="reduced40">감경 대상자 40% 경감 (시설 12% / 재가·주간 9% 부담)</option>
+                                <option value="reduced60">감경 대상자 60% 경감 (시설 8% / 재가·주간 6% 부담)</option>
+                                <option value="basic">기초생활수급자 (급여 본인부담금 0원 전액 면제)</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- 우측 계산 결과 카드 -->
+                    <div class="lg:col-span-5 bg-hyo-50 rounded-3xl p-6 sm:p-7 border border-hyo-200 space-y-4">
+                        <div class="flex items-center justify-between">
+                            <span class="text-xs font-bold text-hyo-green bg-hyo-greenLight px-2.5 py-1 rounded-lg" id="calc-result-badge">요양원 입소 (30일 기준)</span>
+                            <span class="text-xs text-stone-500">2026년 수가 기준 추산</span>
+                        </div>
+
+                        <div class="pt-2 border-t border-hyo-200/70 space-y-2 text-sm">
+                            <div class="flex justify-between text-stone-600">
+                                <span>급여 본인부담금 (공단 80~100% 지원 제외)</span>
+                                <span class="font-bold text-stone-900" id="calc-copay">약 458,000원</span>
+                            </div>
+                            <div class="flex justify-between text-stone-600" id="calc-meal-row">
+                                <span>비급여 식재료비·간식비 (1일 11,000원 기준)</span>
+                                <span class="font-bold text-stone-900" id="calc-meal">약 330,000원</span>
+                            </div>
+                        </div>
+
+                        <div class="pt-4 border-t border-hyo-300 flex justify-between items-baseline">
+                            <span class="font-bold text-stone-800">월 예상 총 부담액</span>
+                            <span class="font-serif text-2xl sm:text-3xl font-bold text-hyo-green" id="calc-total">약 788,000원</span>
+                        </div>
+
+                        <p class="text-[11px] text-stone-500 leading-relaxed">
+                            * 위 금액은 월 이용일수(요양원 30일, 주간보호 22일, 방문요양 주5회 기준)에 따른 모의 계산 결과이며, 실제 이용 횟수 및 상급침실 이용 여부에 따라 달라질 수 있습니다.
+                        </p>
+
+                        <button onclick="navigateTo('consult')" class="w-full py-3.5 rounded-2xl bg-hyo-green hover:bg-hyo-greenDark text-white font-bold text-sm transition shadow-sm">
+                            정확한 비용 및 등급 무료 상담받기
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 입소 대상 및 준비서류 안내 (오산힘찬요양원의 '입소대상/입소준비서류' 반영) -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div class="bg-white rounded-3xl p-6 sm:p-8 border border-hyo-200 shadow-xs space-y-4">
+                    <h3 class="font-serif text-xl font-bold text-stone-900 flex items-center gap-2">
+                        <i class="fa-solid fa-user-check text-hyo-green"></i> 입소 및 이용 대상 안내
+                    </h3>
+                    <ul class="space-y-3 text-sm text-stone-700">
+                        <li class="p-3.5 rounded-2xl bg-hyo-50">
+                            <strong class="text-hyo-green block mb-1">1. 노인장기요양등급 보유 어르신</strong>
+                            • 요양원 입소: 장기요양 1~2등급 판정자 및 3~5등급 중 시설급여 인정자<br>
+                            • 주간보호·방문요양: 장기요양 1~5등급 및 인지지원등급 판정자
+                        </li>
+                        <li class="p-3.5 rounded-2xl bg-hyo-50">
+                            <strong class="text-hyo-gold block mb-1">2. 등급이 아직 없으신 어르신 (무료 신청 대행)</strong>
+                            • 만 65세 이상 거동이 불편하시거나 치매·중풍 등 노인성 질환이 있는 분은 효나눔에서 공단 등급 신청을 무료로 대행해 드립니다.
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="bg-white rounded-3xl p-6 sm:p-8 border border-hyo-200 shadow-xs space-y-4">
+                    <h3 class="font-serif text-xl font-bold text-stone-900 flex items-center gap-2">
+                        <i class="fa-solid fa-folder-open text-hyo-gold"></i> 입소 시 필수 준비 서류
+                    </h3>
+                    <ul class="space-y-2.5 text-sm text-stone-700">
+                        <li class="flex items-start gap-2.5"><span class="w-5 h-5 rounded-full bg-hyo-greenLight text-hyo-green text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">1</span><span><strong>장기요양인정서</strong> 및 <strong>표준장기요양이용계획서</strong> (공단 발급)</span></li>
+                        <li class="flex items-start gap-2.5"><span class="w-5 h-5 rounded-full bg-hyo-greenLight text-hyo-green text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">2</span><span><strong>건강진단서</strong> (전염성 질환 및 결핵 검진 결과 포함)</span></li>
+                        <li class="flex items-start gap-2.5"><span class="w-5 h-5 rounded-full bg-hyo-greenLight text-hyo-green text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">3</span><span><strong>의사소견서</strong> 및 현재 복용 중인 <strong>약 처방전</strong></span></li>
+                        <li class="flex items-start gap-2.5"><span class="w-5 h-5 rounded-full bg-hyo-greenLight text-hyo-green text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">4</span><span>어르신 및 보호자 <strong>신분증</strong>, 가족관계증명서, 기초수급자 증명서(해당 시)</span></li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- =========================================================
+             [VIEW 5] 효나눔소식 (NEWS, BLOG, FAQ)
+        ========================================================= -->
+        <section id="view-news" class="view-section px-4 sm:px-6 lg:px-8 py-6 sm:py-10 space-y-8">
+            <div class="bg-white rounded-3xl p-6 sm:p-8 border border-hyo-200 shadow-xs space-y-6">
+                <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
+                    <div>
+                        <span class="text-xs font-bold text-hyo-green">HYONANUM COMMUNITY</span>
+                        <h2 class="font-serif text-2xl sm:text-3xl font-bold text-stone-900 mt-1">효나눔 소식 & 자주 묻는 질문</h2>
+                    </div>
+                    <div class="flex gap-2">
+                        <a href="https://m.blog.naver.com/yea1044" target="_blank" rel="noopener noreferrer" class="px-4 py-2.5 rounded-xl bg-emerald-600 text-white text-xs font-bold hover:bg-emerald-700 transition">
+                            네이버 블로그 전체글 보기
+                        </a>
+                        <a href="https://www.instagram.com/_unilwelfave" target="_blank" rel="noopener noreferrer" class="px-4 py-2.5 rounded-xl bg-stone-800 text-white text-xs font-bold hover:bg-stone-900 transition">
+                            인스타그램 사진방
+                        </a>
+                    </div>
+                </div>
+
+                <!-- 공지사항 아코디언 리스트 -->
+                <div class="space-y-3">
+                    <h3 class="font-bold text-base text-stone-800">공지 및 안내사항</h3>
+                    <div class="border border-stone-200 rounded-2xl overflow-hidden divide-y divide-stone-200">
+                        <details class="group p-4 sm:p-5 bg-white open:bg-hyo-50/60" open>
+                            <summary class="flex justify-between items-center font-bold text-sm sm:text-base text-stone-900 cursor-pointer list-none">
+                                <span><span class="text-hyo-green mr-2">[공지]</span>입소 어르신 면회 예약 및 방문 안내</span>
+                                <i class="fa-solid fa-chevron-down text-xs text-stone-400 group-open:rotate-180 transition"></i>
+                            </summary>
+                            <p class="text-xs sm:text-sm text-stone-600 mt-3 leading-relaxed">
+                                보호자님과 어르신의 편안하고 안전한 면회를 위해 방문 전 대표전화(031-355-0831)로 미리 연락해 주시면 감사하겠습니다. 주말에도 면회 및 입소 상담이 가능하며, 방문 시 손 소독 및 발열 체크에 협조 부탁드립니다.
+                            </p>
+                        </details>
+
+                        <details class="group p-4 sm:p-5 bg-white open:bg-hyo-50/60">
+                            <summary class="flex justify-between items-center font-bold text-sm sm:text-base text-stone-900 cursor-pointer list-none">
+                                <span><span class="text-hyo-gold mr-2">[안내]</span>효나눔주간보호센터 주말 정상 운영 안내</span>
+                                <i class="fa-solid fa-chevron-down text-xs text-stone-400 group-open:rotate-180 transition"></i>
+                            </summary>
+                            <p class="text-xs sm:text-sm text-stone-600 mt-3 leading-relaxed">
+                                주말에 가족 행사나 출근 등으로 어르신 돌봄이 필요하신 보호자분들을 위해 효나눔주간보호센터는 주말에도 정상 운영하고 있습니다. 송영 차량 운행 여부 및 이용 시간은 전화(031-355-0831)로 편하게 문의해 주세요.
+                            </p>
+                        </details>
+
+                        <details class="group p-4 sm:p-5 bg-white open:bg-hyo-50/60">
+                            <summary class="flex justify-between items-center font-bold text-sm sm:text-base text-stone-900 cursor-pointer list-none">
+                                <span><span class="text-stone-700 mr-2">[채용]</span>어르신을 사랑으로 모실 요양보호사·간호인력 상시 채용</span>
+                                <i class="fa-solid fa-chevron-down text-xs text-stone-400 group-open:rotate-180 transition"></i>
+                            </summary>
+                            <p class="text-xs sm:text-sm text-stone-600 mt-3 leading-relaxed">
+                                가족 같은 따뜻한 분위기 속에서 함께 근무하실 요양보호사 선생님을 모십니다. 주간보호, 요양원, 방문요양 파트별 근무 가능하며, 입사 지원은 031-355-0831 또는 온라인 상담란을 통해 접수해 주세요.
+                            </p>
+                        </details>
+                    </div>
+                </div>
+
+                <!-- 자주 묻는 질문 (FAQ) -->
+                <div class="space-y-3 pt-4">
+                    <h3 class="font-bold text-base text-stone-800">보호자님들이 자주 묻는 질문 (FAQ)</h3>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div class="p-5 rounded-2xl bg-hyo-50 border border-hyo-200">
+                            <h4 class="font-bold text-sm text-hyo-green">Q. 방문요양을 이용하다가 나중에 요양원으로 옮길 수 있나요?</h4>
+                            <p class="text-xs text-stone-600 mt-2 leading-relaxed">
+                                네, 가능합니다! 효나눔은 재가(방문요양)-주간보호-요양원이 한곳에 있는 원스톱 통합 기관이므로, 어르신의 건강 상태 변화에 따라 낯선 환경에 대한 두려움 없이 자연스럽게 연계 케어를 받으실 수 있습니다.
+                            </p>
+                        </div>
+                        <div class="p-5 rounded-2xl bg-hyo-50 border border-hyo-200">
+                            <h4 class="font-bold text-sm text-hyo-green">Q. 장기요양등급 신청 절차가 복잡해 보이는데 도와주시나요?</h4>
+                            <p class="text-xs text-stone-600 mt-2 leading-relaxed">
+                                물론입니다. 국민건강보험공단 등급 인정 신청서 작성부터 제출, 공단 직원의 방문 조사 시 유의사항 안내까지 전 과정을 무료로 대행해 드립니다.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =========================================================
+             [VIEW 6] 상담·오시는길 (CONSULTATION & LOCATION)
+        ========================================================= -->
+        <section id="view-consult" class="view-section px-4 sm:px-6 lg:px-8 py-6 sm:py-10">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+                <!-- 좌측 오시는 길 및 기관 정보 -->
+                <div class="lg:col-span-5 space-y-5">
+                    <div class="bg-white rounded-3xl p-6 sm:p-8 border border-hyo-200 shadow-xs space-y-5">
+                        <div>
+                            <span class="text-xs font-bold text-hyo-green">LOCATION & CONTACT</span>
+                            <h2 class="font-serif text-2xl font-bold text-stone-900 mt-1">오시는 길 및 연락처</h2>
+                        </div>
+
+                        <div class="space-y-4 text-sm">
+                            <div class="flex items-start gap-3.5">
+                                <div class="w-10 h-10 rounded-xl bg-hyo-greenLight text-hyo-green flex items-center justify-center shrink-0">
+                                    <i class="fa-solid fa-location-dot"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-stone-900">기관 주소</h4>
+                                    <p class="text-stone-700 mt-0.5">경기도 화성시 남양읍 남양성지로 123 (4·5층)</p>
+                                    <p class="text-xs text-stone-500 mt-0.5">화성 남양성지 인근 · 넉넉한 주차 공간 완비</p>
+                                    <button onclick="copyAddress()" class="mt-2 px-3 py-1 rounded-lg bg-hyo-100 text-hyo-700 text-xs font-bold hover:bg-hyo-200 transition">
+                                        <i class="fa-regular fa-copy mr-1"></i>주소 복사하기
+                                    </button>
+                                </div>
+                            </div>
+
+                            <div class="flex items-start gap-3.5 pt-3 border-t border-stone-100">
+                                <div class="w-10 h-10 rounded-xl bg-hyo-greenLight text-hyo-green flex items-center justify-center shrink-0">
+                                    <i class="fa-solid fa-phone"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-stone-900">대표 상담 전화</h4>
+                                    <a href="tel:031-355-0831" class="text-xl font-extrabold text-hyo-green hover:underline block mt-0.5">031-355-0831</a>
+                                    <p class="text-xs text-stone-500 mt-0.5">입소·주간보호·방문요양·등급무료신청·채용 문의</p>
+                                </div>
+                            </div>
+
+                            <div class="flex items-start gap-3.5 pt-3 border-t border-stone-100">
+                                <div class="w-10 h-10 rounded-xl bg-hyo-greenLight text-hyo-green flex items-center justify-center shrink-0">
+                                    <i class="fa-regular fa-clock"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-stone-900">기관별 운영 안내</h4>
+                                    <ul class="text-xs text-stone-600 mt-1 space-y-1">
+                                        <li>• <strong>남양효나눔요양원:</strong> 365일 24시간 연중무휴</li>
+                                        <li>• <strong>효나눔주간보호센터:</strong> 주간 운영 (<strong>주말 정상 운영</strong>)</li>
+                                        <li>• <strong>효나눔누리재가:</strong> 어르신 맞춤 시간 방문 요양</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-2 gap-2 pt-2">
+                            <a href="https://map.naver.com/p/search/%EB%82%A8%EC%96%91%ED%9A%A8%EB%82%98%EB%88%94%EC%9A%94%EC%96%91%EC%9B%90" target="_blank" rel="noopener noreferrer" class="py-2.5 rounded-xl bg-emerald-600 text-white text-xs font-bold text-center hover:bg-emerald-700 transition">
+                                네이버 지도 길찾기
+                            </a>
+                            <a href="https://map.kakao.com/?q=%EB%82%A8%EC%96%91%ED%9A%A8%EB%82%98%EB%88%94%EC%9A%94%EC%96%91%EC%9B%90" target="_blank" rel="noopener noreferrer" class="py-2.5 rounded-xl bg-amber-400 text-stone-900 text-xs font-bold text-center hover:bg-amber-500 transition">
+                                카카오맵 길찾기
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 우측 1:1 온라인 무료 상담 신청 -->
+                <div class="lg:col-span-7">
+                    <div class="bg-white rounded-3xl p-6 sm:p-10 border border-hyo-200 shadow-sm">
+                        <span class="px-3 py-1 rounded-full bg-hyo-greenLight text-hyo-green text-xs font-bold">1:1 PRIVATE CONSULTATION</span>
+                        <h3 class="font-serif text-2xl font-bold text-stone-900 mt-2">무료 상담 및 방문 예약 신청</h3>
+                        <p class="text-sm text-stone-600 mt-1">
+                            남겨주신 내용은 비공개로 보호되며, 담당 사회복지사가 확인 후 친절히 연락드립니다.
+                        </p>
+
+                        <form onsubmit="handleConsultSubmit(event)" class="mt-6 space-y-4">
+                            <div>
+                                <label class="block text-sm font-bold text-stone-700 mb-2">상담 희망 분야 <span class="text-rose-500">*</span></label>
+                                <div class="grid grid-cols-2 sm:grid-cols-3 gap-2">
+                                    <label class="cursor-pointer">
+                                        <input type="radio" name="consultType" value="남양효나눔요양원 입소" class="peer sr-only" checked>
+                                        <div class="text-center py-2.5 px-2 rounded-xl border border-stone-200 text-xs sm:text-sm font-bold peer-checked:bg-hyo-green peer-checked:text-white peer-checked:border-hyo-green transition">요양원 입소</div>
+                                    </label>
+                                    <label class="cursor-pointer">
+                                        <input type="radio" name="consultType" value="효나눔주간보호센터" class="peer sr-only">
+                                        <div class="text-center py-2.5 px-2 rounded-xl border border-stone-200 text-xs sm:text-sm font-bold peer-checked:bg-hyo-green peer-checked:text-white peer-checked:border-hyo-green transition">주간보호센터</div>
+                                    </label>
+                                    <label class="cursor-pointer">
+                                        <input type="radio" name="consultType" value="효나눔누리재가 방문요양" class="peer sr-only">
+                                        <div class="text-center py-2.5 px-2 rounded-xl border border-stone-200 text-xs sm:text-sm font-bold peer-checked:bg-hyo-green peer-checked:text-white peer-checked:border-hyo-green transition">방문요양(재가)</div>
+                                    </label>
+                                    <label class="cursor-pointer">
+                                        <input type="radio" name="consultType" value="장기요양등급 무료신청" class="peer sr-only">
+                                        <div class="text-center py-2.5 px-2 rounded-xl border border-stone-200 text-xs sm:text-sm font-bold peer-checked:bg-hyo-green peer-checked:text-white peer-checked:border-hyo-green transition">등급 무료신청</div>
+                                    </label>
+                                    <label class="cursor-pointer">
+                                        <input type="radio" name="consultType" value="직원 채용 문의" class="peer sr-only">
+                                        <div class="text-center py-2.5 px-2 rounded-xl border border-stone-200 text-xs sm:text-sm font-bold peer-checked:bg-hyo-green peer-checked:text-white peer-checked:border-hyo-green transition">직원 채용 문의</div>
+                                    </label>
+                                </div>
+                            </div>
+
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                <div>
+                                    <label for="c-name" class="block text-sm font-bold text-stone-700 mb-1.5">신청인(보호자) 성함 <span class="text-rose-500">*</span></label>
+                                    <input type="text" id="c-name" required placeholder="예: 김효나" class="w-full px-4 py-3 rounded-xl border border-stone-300 text-sm focus:outline-none focus:ring-2 focus:ring-hyo-green">
+                                </div>
+                                <div>
+                                    <label for="c-phone" class="block text-sm font-bold text-stone-700 mb-1.5">연락처 <span class="text-rose-500">*</span></label>
+                                    <input type="tel" id="c-phone" required placeholder="예: 010-1234-5678" class="w-full px-4 py-3 rounded-xl border border-stone-300 text-sm focus:outline-none focus:ring-2 focus:ring-hyo-green">
+                                </div>
+                            </div>
+
+                            <div>
+                                <label for="c-note" class="block text-sm font-bold text-stone-700 mb-1.5">문의 및 희망 방문 일시</label>
+                                <textarea id="c-note" rows="3" placeholder="어르신의 현재 등급, 거동 상태, 희망 방문 날짜 등을 적어주시면 더욱 정확한 상담이 가능합니다." class="w-full px-4 py-3 rounded-xl border border-stone-300 text-sm focus:outline-none focus:ring-2 focus:ring-hyo-green"></textarea>
+                            </div>
+
+                            <div class="flex items-center gap-2">
+                                <input type="checkbox" id="c-agree" required checked class="w-4 h-4 rounded text-hyo-green focus:ring-hyo-green">
+                                <label for="c-agree" class="text-xs text-stone-600">상담 안내를 위한 개인정보 수집 및 이용에 동의합니다.</label>
+                            </div>
+
+                            <button type="submit" class="w-full py-4 rounded-2xl bg-hyo-green hover:bg-hyo-greenDark text-white font-bold text-base shadow-md transition flex items-center justify-center gap-2">
+                                <i class="fa-solid fa-paper-plane"></i> 무료 상담 신청하기
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- 데스크탑 푸터 -->
+    <footer class="hidden md:block bg-stone-900 text-stone-400 mt-16 py-12">
+        <div class="max-w-7xl mx-auto px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-6 pb-8 border-b border-stone-800">
+                <div>
+                    <div class="flex items-center gap-2.5 text-white">
+                        <i class="fa-solid fa-hand-holding-heart text-emerald-400 text-xl"></i>
+                        <span class="font-serif text-xl font-bold">효나눔 노인복지센터</span>
+                    </div>
+                    <p class="text-xs text-stone-400 mt-2">
+                        남양효나눔요양원 · 효나눔주간보호센터 · 효나눔누리재가복지센터 | 화성시 치매극복선도단체
+                    </p>
+                </div>
+                <div class="flex gap-3">
+                    <a href="https://m.blog.naver.com/yea1044" target="_blank" rel="noopener noreferrer" class="px-4 py-2 rounded-xl bg-stone-800 hover:bg-stone-700 text-stone-200 text-xs font-medium transition">공식 네이버 블로그</a>
+                    <a href="https://www.instagram.com/_unilwelfave" target="_blank" rel="noopener noreferrer" class="px-4 py-2 rounded-xl bg-stone-800 hover:bg-stone-700 text-stone-200 text-xs font-medium transition">공식 인스타그램</a>
+                    <button onclick="navigateTo('consult')" class="px-4 py-2 rounded-xl bg-hyo-green hover:bg-emerald-800 text-white text-xs font-medium transition">온라인 상담 및 채용문의</button>
+                </div>
+            </div>
+            <div class="pt-6 flex justify-between text-xs text-stone-500">
+                <p>주소: 경기도 화성시 남양읍 남양성지로 123 (4·5층) | 대표상담전화: 031-355-0831</p>
+                <p>&copy; 효나눔 노인복지센터. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- 모바일 앱 전용 하단 탭 바 (App Bottom Navigation Bar) -->
+    <nav class="md:hidden fixed bottom-0 left-0 right-0 z-50 bg-white/95 backdrop-blur-md border-t border-stone-200 px-1 py-1.5 shadow-[0_-4px_15px_rgba(0,0,0,0.06)]">
+        <div class="grid grid-cols-5 items-center">
+            <button onclick="navigateTo('home')" data-target="home" class="bottom-nav-btn active flex flex-col items-center justify-center py-1 text-stone-500">
+                <div class="nav-icon-wrap w-8 h-7 rounded-xl flex items-center justify-center mb-0.5 transition">
+                    <i class="fa-solid fa-house text-sm"></i>
+                </div>
+                <span class="text-[10px] font-bold">홈</span>
+            </button>
+
+            <button onclick="navigateTo('about')" data-target="about" class="bottom-nav-btn flex flex-col items-center justify-center py-1 text-stone-500">
+                <div class="nav-icon-wrap w-8 h-7 rounded-xl flex items-center justify-center mb-0.5 transition">
+                    <i class="fa-solid fa-building text-sm"></i>
+                </div>
+                <span class="text-[10px] font-bold">시설안내</span>
+            </button>
+
+            <button onclick="navigateTo('services')" data-target="services" class="bottom-nav-btn flex flex-col items-center justify-center py-1 text-stone-500">
+                <div class="nav-icon-wrap w-8 h-7 rounded-xl flex items-center justify-center mb-0.5 transition">
+                    <i class="fa-solid fa-hand-holding-medical text-sm"></i>
+                </div>
+                <span class="text-[10px] font-bold">서비스</span>
+            </button>
+
+            <button onclick="navigateTo('admission')" data-target="admission" class="bottom-nav-btn flex flex-col items-center justify-center py-1 text-stone-500">
+                <div class="nav-icon-wrap w-8 h-7 rounded-xl flex items-center justify-center mb-0.5 transition">
+                    <i class="fa-solid fa-calculator text-sm"></i>
+                </div>
+                <span class="text-[10px] font-bold">비용계산</span>
+            </button>
+
+            <button onclick="navigateTo('consult')" data-target="consult" class="bottom-nav-btn flex flex-col items-center justify-center py-1 text-stone-500">
+                <div class="nav-icon-wrap w-8 h-7 rounded-xl flex items-center justify-center mb-0.5 transition">
+                    <i class="fa-solid fa-phone-volume text-sm"></i>
+                </div>
+                <span class="text-[10px] font-bold">상담·위치</span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- 커스텀 알림 모달 -->
+    <div id="app-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/50 backdrop-blur-xs p-4">
+        <div class="bg-white rounded-3xl max-w-sm w-full p-6 text-center shadow-2xl space-y-4">
+            <div class="w-12 h-12 rounded-full bg-hyo-greenLight text-hyo-green flex items-center justify-center text-xl mx-auto">
+                <i class="fa-solid fa-check"></i>
+            </div>
+            <h4 id="app-modal-title" class="text-lg font-bold text-stone-900">안내</h4>
+            <p id="app-modal-desc" class="text-xs sm:text-sm text-stone-600 leading-relaxed"></p>
+            <button onclick="closeAppModal()" class="w-full py-3 rounded-xl bg-hyo-green text-white font-bold text-sm hover:bg-hyo-greenDark transition">
+                확인
+            </button>
+        </div>
+    </div>
+
+    <!-- 웹앱 제어 스크립트 -->
+    <script>
+        // 1. SPA 뷰 전환 함수 (앱처럼 즉시 화면 전환)
+        function navigateTo(viewId) {
+            // 모든 섹션 숨김
+            document.querySelectorAll('.view-section').forEach(sec => {
+                sec.classList.remove('active');
+            });
+
+            // 타겟 섹션 활성화
+            const targetSection = document.getElementById(`view-${viewId}`);
+            if (targetSection) {
+                targetSection.classList.add('active');
+            }
+
+            // 데스크탑 상단 메뉴 활성 스타일 동기화
+            document.querySelectorAll('.top-nav-btn').forEach(btn => {
+                btn.classList.toggle('active', btn.dataset.target === viewId);
+            });
+
+            // 모바일 하단 탭바 활성 스타일 동기화
+            document.querySelectorAll('.bottom-nav-btn').forEach(btn => {
+                btn.classList.toggle('active', btn.dataset.target === viewId);
+            });
+
+            // 화면 최상단으로 부드럽게 이동
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // 홈에서 특정 기관 상세 서비스로 바로 이동
+        function openServiceDetail(serviceKey) {
+            navigateTo('services');
+            switchSubService(serviceKey);
+        }
+
+        // 2. 서비스·일과표 서브 탭 전환
+        function switchSubService(key) {
+            document.querySelectorAll('.sub-srv-btn').forEach(btn => {
+                btn.classList.remove('bg-hyo-green', 'text-white');
+                btn.classList.add('bg-hyo-50', 'text-stone-700');
+            });
+            const activeBtn = document.getElementById(`sub-tab-${key}`);
+            if (activeBtn) {
+                activeBtn.classList.remove('bg-hyo-50', 'text-stone-700');
+                activeBtn.classList.add('bg-hyo-green', 'text-white');
+            }
+
+            document.querySelectorAll('.sub-srv-panel').forEach(panel => {
+                panel.classList.add('hidden');
+            });
+            const activePanel = document.getElementById(`sub-content-${key}`);
+            if (activePanel) {
+                activePanel.classList.remove('hidden');
+            }
+        }
+
+        // 3. 시설 갤러리 카테고리 필터
+        function filterFacility(category) {
+            document.querySelectorAll('.fac-filter-btn').forEach(btn => {
+                btn.classList.remove('bg-hyo-green', 'text-white');
+                btn.classList.add('bg-white', 'border', 'border-stone-200', 'text-stone-700');
+            });
+            event.target.classList.remove('bg-white', 'border', 'border-stone-200', 'text-stone-700');
+            event.target.classList.add('bg-hyo-green', 'text-white');
+
+            document.querySelectorAll('.fac-card').forEach(card => {
+                if (category === 'all' || card.dataset.cat === category) {
+                    card.style.display = 'block';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        }
+
+        // 4. 장기요양 본인부담금 모의 계산기 로직
+        let currentCalcType = 'nursing';
+
+        function setCalcType(type) {
+            currentCalcType = type;
+            document.querySelectorAll('.calc-type-btn').forEach(btn => {
+                btn.classList.remove('bg-hyo-green', 'text-white', 'border-hyo-green');
+                btn.classList.add('bg-white', 'text-stone-700', 'border-stone-200');
+            });
+            const activeBtn = document.getElementById(`calc-type-${type}`);
+            activeBtn.classList.remove('bg-white', 'text-stone-700', 'border-stone-200');
+            activeBtn.classList.add('bg-hyo-green', 'text-white', 'border-hyo-green');
+
+            calculateFee();
+        }
+
+        function calculateFee() {
+            const grade = document.getElementById('calc-grade').value;
+            const discount = document.getElementById('calc-discount').value;
+
+            // 등급별 기준 급여액 추산 (단위: 원)
+            const monthlyBase = {
+                nursing: { '1': 2640000, '2': 2450000, '3': 2290000, '4': 2290000, '5': 2290000 },
+                daycare: { '1': 1680000, '2': 1520000, '3': 1380000, '4': 1260000, '5': 1150000 },
+                homecare: { '1': 1550000, '2': 1420000, '3': 1300000, '4': 1200000, '5': 1080000 }
+            };
+
+            // 본인부담률
+            let rate = currentCalcType === 'nursing' ? 0.20 : 0.15;
+            if (discount === 'reduced40') rate *= 0.6;
+            else if (discount === 'reduced60') rate *= 0.4;
+            else if (discount === 'basic') rate = 0;
+
+            const baseAmount = monthlyBase[currentCalcType][grade];
+            const copay = Math.round((baseAmount * rate) / 1000) * 1000;
+
+            // 비급여 식대 추산 (방문요양은 식대 없음)
+            let mealCost = 0;
+            const mealRow = document.getElementById('calc-meal-row');
+            const badge = document.getElementById('calc-result-badge');
+
+            if (currentCalcType === 'nursing') {
+                mealCost = 330000;
+                mealRow.style.display = 'flex';
+                badge.textContent = '요양원 입소 (월 30일 기준)';
+            } else if (currentCalcType === 'daycare') {
+                mealCost = 110000;
+                mealRow.style.display = 'flex';
+                badge.textContent = '주간보호센터 (월 22일 기준)';
+            } else {
+                mealCost = 0;
+                mealRow.style.display = 'none';
+                badge.textContent = '방문요양 재가 (주 5회 기준)';
+            }
+
+            const total = copay + mealCost;
+
+            document.getElementById('calc-copay').textContent = `약 ${copay.toLocaleString()}원`;
+            document.getElementById('calc-meal').textContent = `약 ${mealCost.toLocaleString()}원`;
+            document.getElementById('calc-total').textContent = `약 ${total.toLocaleString()}원`;
+        }
+
+        // 5. 주소 복사 및 모달 처리
+        function copyAddress() {
+            const addr = "경기도 화성시 남양읍 남양성지로 123 (효나눔 노인복지센터)";
+            const temp = document.createElement("input");
+            temp.value = addr;
+            document.body.appendChild(temp);
+            temp.select();
+            document.execCommand("copy");
+            document.body.removeChild(temp);
+
+            openAppModal("주소가 복사되었습니다", `${addr} 주소가 클립보드에 복사되었습니다.`);
+        }
+
+        function handleConsultSubmit(e) {
+            e.preventDefault();
+            const name = document.getElementById('c-name').value.trim();
+            const type = document.querySelector('input[name="consultType"]:checked').value;
+            openAppModal(
+                `${name}님, 상담 신청이 완료되었습니다`,
+                `선택하신 [${type}] 분야로 정상 접수되었습니다. 전문 사회복지사가 확인 후 빠르게 전화드리겠습니다.`
+            );
+            e.target.reset();
+        }
+
+        function openAppModal(title, desc) {
+            document.getElementById('app-modal-title').textContent = title;
+            document.getElementById('app-modal-desc').textContent = desc;
+            const modal = document.getElementById('app-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeAppModal() {
+            const modal = document.getElementById('app-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        // 초기 계산기 값 세팅
+        calculateFee();
+    </script>
+</body>
+</html>
